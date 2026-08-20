@@ -1,0 +1,35 @@
+body{
+    display: flex;
+    flex-direction: column;
+    row-gap: 100px;
+}
+.container{
+    display: flex;
+    column-gap: 50px;
+    flex : 1 1 auto;
+
+}
+.div{
+    align-self: center;
+    font-size: 30px;
+    flex : 1 1 auto;
+
+}
+.rock{
+    font-size: 70px;
+    background-color: #90EE90;
+    height : 500px;
+    flex : 1 1 200px;
+}
+.paper{
+    font-size: 70px;
+    background-color: tomato;
+    height : 500px;
+    flex : 1 1 200px;
+}
+.scissor{
+    font-size: 70px;
+    background-color: lightskyblue;
+    height : 500px;
+    flex : 1 1 200px;
+}

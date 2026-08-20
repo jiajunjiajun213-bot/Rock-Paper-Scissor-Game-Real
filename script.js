@@ -10,97 +10,85 @@ function getComputerChoice() {
         return "Scissor";
     }
 }
-function getHumanChoice() {
-   let choice = prompt("Rock , Paper or Scissor ?");
-   return choice;
-}
+
 let humanScore = 0 
 let computerScore = 0 
+let maxRound = 0
 
 function playRound(humanChoice, computerChoice) {
    let text = humanChoice.slice(0,1).toUpperCase() + humanChoice.slice(1).toLowerCase();
-   if (text === "Rock"  && computerChoice === "Rock" ){
-    return "it's a draw";
+   if(maxRound === 5 && humanScore > computerScore){
+    Div.textContent = "Gameover | You won | " + "Human Score : " + humanScore + " | Computer Score : " + computerScore ;
+   }
+   else if (maxRound === 5 && humanScore < computerScore){
+    Div.textContent = "Gameover | You lost | " + "Human Score : " + humanScore + " | Computer Score : " + computerScore ;
+   }
+   else if (maxRound === 5 && humanScore === computerScore){
+    Div.textContent = "Gameover | Draw | " + "Human Score : " + humanScore + " | Computer Score : " + computerScore ;
+   }
+
+   else if (text === "Rock"  && computerChoice === "Rock" ){
+    maxRound++;
+    Div.textContent = "Its a draw | " + "Human score : " + humanScore + " Computer score : " + computerScore
    }
    else if (text === "Rock" && computerChoice === "Scissor"){
     humanScore++ ;
-    return "You won";
+    maxRound++;
+    Div.textContent = "You won | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
    }
    else if (text === "Rock" && computerChoice === "Paper"){
     computerScore++;
-    return "You lost";
+    maxRound++;
+    Div.textContent = "You lost | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
    }
    else if (text === "Scissor" && computerChoice === "Scissor"){
-    return "Its a draw";
+    maxRound++;
+    Div.textContent = "Its a draw | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
     }
    else if (text === "Scissor" && computerChoice === "Paper"){
     humanScore++;
-    return "You won";
+     maxRound++;
+    Div.textContent = "You won | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
    }
     else if (text === "Scissor" && computerChoice === "Rock"){
      computerScore++;
-     return "You lost";
+     maxRound++;
+     Div.textContent = "You lost | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
     }
     else if (text === "Paper" && computerChoice === "Paper"){
-     return "Its a draw";
+     Div.textContent = "Its a draw | " + "Human score : " + humanScore + " Computer score : " + computerScore
+     maxRound++;
+
     }
     else if (text === "Paper" && computerChoice === "Rock"){
      humanScore++;
-     return "You won";
+     maxRound++;
+     Div.textContent = "You won | " + "Human score : " + humanScore + " Computer score : " + computerScore
+
     }
     else if (text === "Paper" && computerChoice === "Scissor"){
      computerScore++;
-     return "You lost";
-    }
-}
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
-const humanSelectionTwo = getHumanChoice();
-const computerSelectionTwo = getComputerChoice();
-const humanSelectionThree = getHumanChoice();
-const computerSelectionThree = getComputerChoice();
-const humanSelectionFour = getHumanChoice();
-const computerSelectionFour = getComputerChoice();
-const humanSelectionFive = getHumanChoice();
-const computerSelectionFive = getComputerChoice();
+     maxRound++;
+     Div.textContent = "You lost | " + "Human score : " + humanScore + " Computer score : " + computerScore     
+}}
+let item;
+const Rock = document.querySelector(".rock")
+const Paper = document.querySelector(".paper")
+const Scissor = document.querySelector(".scissor")
+const Div = document.querySelector(".div")
+
+
+Rock.addEventListener("click" , () => playRound("Rock" , getComputerChoice()));
+Paper.addEventListener("click" , () => playRound("Paper" , getComputerChoice()));
+Scissor.addEventListener("click" , () => playRound("Scissor" , getComputerChoice()));
 
 
 
 
-function playGameOne(){
-    let roundOne = playRound(humanSelection , computerSelection);
-     return roundOne + " Human'score = " + humanScore + " Computer's score = "+ computerScore ;
-}
-function playGameTwo(){
-    let roundTwo = playRound(humanSelectionTwo , computerSelectionTwo);
-     return roundTwo + " Human'score = " + humanScore + " Computer's score = "+ computerScore ;
-}
-function playGameThree(){
-    let roundThree = playRound(humanSelectionThree , computerSelectionThree);
-     return roundThree + " Human'score = " + humanScore + " Computer's score = "+ computerScore ;
-}
-function playGameFour(){
-    let roundFour = playRound(humanSelectionFour , computerSelectionFour);
-     return roundFour + " Human'score = " + humanScore + " Computer's score = "+ computerScore ;
-}
-function playGameFive(){
-    let roundFive = playRound(humanSelectionFive , computerSelectionFive);
-     return roundFive + " Human'score = " + humanScore + " Computer's score = "+ computerScore ;
-}
-function theWinner(){
-    if (humanScore > computerScore){
-        return "You won Human's total score = " + humanScore + " Computer's total score = "+ computerScore ;
-    }
-    else if(humanScore === computerScore){
-         return "You draw Human's total score = " + humanScore + " Computer's total score = "+ computerScore ;
-    }
-    else{
-       return "You lost Human's total score = " + humanScore + " Computer's total score = "+ computerScore ;
-    }
-    }
-console.log(playGameOne());
-console.log(playGameTwo());
-console.log(playGameThree());
-console.log(playGameFour());
-console.log(playGameFive());
-console.log(theWinner())
+
+
